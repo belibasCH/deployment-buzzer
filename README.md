@@ -5,7 +5,7 @@ Holzwürfel (160 mm), ESP32, DFPlayer Mini, 5 V aus einem USB-Netzteil.
 
 ## Funktion
 
-- Taster drücken → das Lied (`0001.mp3`) von der SD-Karte läuft
+- Taster drücken → „Ein Deployment wurde gestartet. Wir wünschen viel Erfolg.“, dann das Lied (`0001.mp3`)
 - Taster-LED leuchtet bei Bereitschaft, blinkt während der Musik
 - Schnelles Blinken = Fehler (SD-Karte oder Verkabelung prüfen)
 - 3 Sekunden Sperre gegen Dauerdrücken

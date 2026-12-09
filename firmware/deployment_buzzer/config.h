@@ -19,6 +19,9 @@ constexpr int VOLUME       = 22;  // 0..30
 // Sprachansage vor dem Lied, wenn die Pipeline auslöst
 // (Clips aus voice/voices.toml, erzeugt mit scripts/generate_voices.py)
 constexpr bool ANNOUNCE_PIPELINE = true;
+// Kurze Ansage "Ein Deployment wurde gestartet. Wir wünschen viel Erfolg."
+// vor dem Lied, wenn jemand den Knopf drückt
+constexpr bool ANNOUNCE_BUTTON = true;
 
 // Verhalten
 constexpr unsigned long COOLDOWN_MS        = 3000;  // Sperre gegen Dauerdrücken

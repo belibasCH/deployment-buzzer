@@ -1,9 +1,14 @@
 # Sprachansagen für den Deployment-Buzzer
 #
-# Ansage beim Pipeline-Start (vier Bausteine, dann das Lied):
+# Ansage beim Pipeline-Start, wenn Person und Repo bekannt sind
+# (vier Bausteine, dann das Lied):
 #   "Ich bitte um eure Aufmerksamkeit."            intro
 #   "Anna Muster hat ein Deployment"                 person
 #   "im Repository Webshop gestartet."              repo
+#   "Wir wünschen viel Erfolg."                     outro
+#
+# Ist Person oder Repo unbekannt, und beim Knopfdruck:
+#   "Ein Deployment wurde gestartet."               generic
 #   "Wir wünschen viel Erfolg."                     outro
 #
 # Nach jeder Änderung:
@@ -21,12 +26,11 @@ model_id = "eleven_multilingual_v2"
 
 [texts]
 # {name} wird durch "say" ersetzt
-intro          = "Ich bitte um eure Aufmerksamkeit."
-person         = "{name} hat ein Deployment"
-unknown_person = "Jemand hat ein Deployment"
-repo           = "im Repository {name} gestartet."
-unknown_repo   = "in einem unbekannten Repository gestartet."
-outro          = "Wir wünschen viel Erfolg."
+intro   = "Ich bitte um eure Aufmerksamkeit."
+person  = "{name} hat ein Deployment"
+repo    = "im Repository {name} gestartet."
+outro   = "Wir wünschen viel Erfolg."
+generic = "Ein Deployment wurde gestartet."
 
 # Repositories: slug = Name wie in Bitbucket (BITBUCKET_REPO_SLUG),
 # say = so wird es ausgesprochen

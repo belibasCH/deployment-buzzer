@@ -1,6 +1,7 @@
 // ---------------------------------------------------------------
 // Deployment-Buzzer
-// Knopf drücken -> Lied.
+// Knopf drücken -> "Ein Deployment wurde gestartet. Wir wünschen viel
+// Erfolg." und danach das Lied.
 // Pipeline startet -> Ansage "Ich bitte um eure Aufmerksamkeit.
 // <Person> hat ein Deployment im Repository <Repo> gestartet. Wir
 // wünschen viel Erfolg." und danach das Lied (über ntfy, optional).
@@ -99,6 +100,12 @@ void updateQueue() {
   clipStarted = millis();
 }
 
+// "Ein Deployment wurde gestartet. Wir wünschen viel Erfolg."
+void enqueueGenericAnnouncement() {
+  enqueue(VOICE_FOLDER_FIXED, VOICE_GENERIC);
+  enqueue(VOICE_FOLDER_FIXED, VOICE_OUTRO);
+}
+
 // ---------------------------------------------------------------
 // Knopf
 // ---------------------------------------------------------------
@@ -119,6 +126,7 @@ void handleButton() {
   }
 
   clearQueue();
+  if (ANNOUNCE_BUTTON) enqueueGenericAnnouncement();
   enqueue(0, TRACK);
   onTriggered(Source::Button, "", "");
 }
@@ -157,26 +165,28 @@ void onPipelineMessage(const String& message) {
   clearQueue();
 
   if (ANNOUNCE_PIPELINE) {
-    // "Ich bitte um eure Aufmerksamkeit. <Person> hat ein Deployment
-    //  im Repository <Repo> gestartet. Wir wünschen viel Erfolg."
     int personTrack = lookupVoice(VOICE_PEOPLE, uuid);
     if (!personTrack) personTrack = lookupVoice(VOICE_PEOPLE, author);
     if (!personTrack) {
       Serial.printf("Unbekannte Person: UUID '%s', Autor '%s' (in voices.toml ergänzen)\n",
                     uuid.c_str(), author.c_str());
-      personTrack = VOICE_PERSON_UNKNOWN;
     }
 
     int repoTrack = lookupVoice(VOICE_REPOS, repo);
     if (!repoTrack) {
       Serial.printf("Unbekanntes Repo: '%s' (in voices.toml ergänzen)\n", repo.c_str());
-      repoTrack = VOICE_REPO_UNKNOWN;
     }
 
-    enqueue(VOICE_FOLDER_FIXED, VOICE_INTRO);
-    enqueue(VOICE_FOLDER_PEOPLE, personTrack);
-    enqueue(VOICE_FOLDER_REPOS, repoTrack);
-    enqueue(VOICE_FOLDER_FIXED, VOICE_OUTRO);
+    if (personTrack && repoTrack) {
+      // "Ich bitte um eure Aufmerksamkeit. <Person> hat ein Deployment
+      //  im Repository <Repo> gestartet. Wir wünschen viel Erfolg."
+      enqueue(VOICE_FOLDER_FIXED, VOICE_INTRO);
+      enqueue(VOICE_FOLDER_PEOPLE, personTrack);
+      enqueue(VOICE_FOLDER_REPOS, repoTrack);
+      enqueue(VOICE_FOLDER_FIXED, VOICE_OUTRO);
+    } else {
+      enqueueGenericAnnouncement();
+    }
   }
 
   enqueue(0, TRACK);

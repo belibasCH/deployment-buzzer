@@ -10,9 +10,13 @@ Die Durchsage besteht aus vier Bausteinen, die nacheinander abgespielt werden:
 | Baustein | Beispiel | Ordner auf der SD-Karte |
 | --- | --- | --- |
 | Intro | „Ich bitte um eure Aufmerksamkeit.“ | `03/001.mp3` |
-| Person | „Anna Muster hat ein Deployment“ | `02/002.mp3` … |
-| Repo | „im Repository Webshop gestartet.“ | `01/002.mp3` … |
+| Person | „Anna Muster hat ein Deployment“ | `02/001.mp3` … |
+| Repo | „im Repository Webshop gestartet.“ | `01/001.mp3` … |
 | Outro | „Wir wünschen viel Erfolg.“ | `03/002.mp3` |
+
+**Kurze Ansage:** Ist die Person oder das Repo nicht in `voices.toml` eingetragen, und wenn jemand
+den Knopf drückt, kommt nur „Ein Deployment wurde gestartet. Wir wünschen viel Erfolg.“
+(`03/003.mp3` und `03/002.mp3`), dann das Lied.
 
 Zwischen den Bausteinen entsteht eine kurze Pause (ca. eine halbe Sekunde) – klingt wie eine
 Lautsprecherdurchsage. Alle Texte lassen sich in `voices.toml` unter `[texts]` ändern.
@@ -26,15 +30,14 @@ Pipeline fallen keine Kosten an.
 ```
 Pipeline ─▶ "webshop|{uuid}|Anna Muster" ─▶ ntfy ─▶ ESP32 (sucht in voice_map.h)
                                                       │
-   03/001 ─▶ 02/002 ─▶ 01/003 ─▶ 03/002 ─▶ mp3/0001  ◀─┘
+   03/001 ─▶ 02/001 ─▶ 01/002 ─▶ 03/002 ─▶ mp3/0001  ◀─┘
    Intro     Person    Repo      Outro     Lied
 ```
 
 - **Repo** wird über den Bitbucket-Slug erkannt (`BITBUCKET_REPO_SLUG`).
 - **Person** wird zuerst über die Bitbucket-UUID (`BITBUCKET_STEP_TRIGGERER_UUID`) gesucht,
   danach über den Git-Autor des letzten Commits. Gross-/Kleinschreibung spielt keine Rolle.
-- **Unbekannte Person:** „Jemand hat ein Deployment …“
-- **Unbekanntes Repo:** „… in einem unbekannten Repository gestartet.“
+- **Person oder Repo unbekannt:** kurze Ansage „Ein Deployment wurde gestartet. Wir wünschen viel Erfolg.“
 
 ## Einrichtung
 
@@ -99,6 +102,7 @@ BUZZER_TOPIC=buzzer-... ./scripts/trigger.sh "webshop||Anna Muster"
 ## Ausschalten
 
 `ANNOUNCE_PIPELINE = false` in `config.h` – dann spielt die Pipeline nur das Lied.
+`ANNOUNCE_BUTTON = false` – dann spielt der Knopf nur das Lied.
 
 ## Sauberere Übergänge
 
