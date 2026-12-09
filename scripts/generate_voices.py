@@ -7,9 +7,12 @@ Aufruf:
     python3 scripts/generate_voices.py --force     # alle Clips neu erzeugen
 
 Ablage auf der SD-Karte (DFPlayer-Ordnerformat):
-    01/001.mp3          "Neue Pipeline gestartet." (unbekanntes Repo)
+    01/001.mp3          unbekanntes Repo
     01/002.mp3 ...      ein Clip pro Repo
-    02/001.mp3 ...      ein Clip pro Person
+    02/001.mp3          unbekannte Person
+    02/002.mp3 ...      ein Clip pro Person
+    03/001.mp3          Intro ("Ich bitte um eure Aufmerksamkeit.")
+    03/002.mp3          Outro ("Wir wünschen viel Erfolg.")
     mp3/0001.mp3        das Lied
 
 Nur Python-Standardbibliothek, ab Python 3.11.
@@ -33,6 +36,7 @@ API_URL = "https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=
 
 FOLDER_REPOS = 1
 FOLDER_PEOPLE = 2
+FOLDER_FIXED = 3
 MAX_TRACKS = 255  # DFPlayer: max. 255 Dateien pro Ordner
 
 
@@ -47,14 +51,19 @@ def c_string(text: str) -> str:
 
 def build_clips(cfg):
     texts = cfg["texts"]
-    clips = [(FOLDER_REPOS, 1, texts["unknown_repo"])]
+    clips = [
+        (FOLDER_FIXED, 1, texts["intro"]),
+        (FOLDER_FIXED, 2, texts["outro"]),
+        (FOLDER_REPOS, 1, texts["unknown_repo"]),
+        (FOLDER_PEOPLE, 1, texts["unknown_person"]),
+    ]
     repo_map, people_map = [], []
 
     for track, repo in enumerate(cfg.get("repos", []), start=2):
         clips.append((FOLDER_REPOS, track, texts["repo"].format(name=repo["say"])))
         repo_map.append((ascii_lower(repo["slug"]), track))
 
-    for track, person in enumerate(cfg.get("people", []), start=1):
+    for track, person in enumerate(cfg.get("people", []), start=2):
         clips.append((FOLDER_PEOPLE, track, texts["person"].format(name=person["say"])))
         for key in [person["say"], *person.get("match", [])]:
             people_map.append((ascii_lower(key), track))
@@ -77,7 +86,11 @@ def write_header(repo_map, people_map):
         "struct VoiceEntry {\n  const char* key;  // kleingeschrieben\n  int track;\n};\n\n"
         f"constexpr int VOICE_FOLDER_REPOS = {FOLDER_REPOS};\n"
         f"constexpr int VOICE_FOLDER_PEOPLE = {FOLDER_PEOPLE};\n"
-        "constexpr int VOICE_REPO_UNKNOWN = 1;  // 01/001.mp3\n\n"
+        f"constexpr int VOICE_FOLDER_FIXED = {FOLDER_FIXED};\n"
+        "constexpr int VOICE_REPO_UNKNOWN = 1;    // 01/001.mp3\n"
+        "constexpr int VOICE_PERSON_UNKNOWN = 1;  // 02/001.mp3\n"
+        "constexpr int VOICE_INTRO = 1;           // 03/001.mp3\n"
+        "constexpr int VOICE_OUTRO = 2;           // 03/002.mp3\n\n"
         + table("VOICE_REPOS", repo_map)
         + "\n"
         + table("VOICE_PEOPLE", people_map),
@@ -142,7 +155,7 @@ def main():
 
     LOCK.write_text(json.dumps(lock, indent=2, ensure_ascii=False))
     print(f"{created} Clips erzeugt, {skipped} unverändert.")
-    print("Jetzt die Ordner 01, 02 und mp3 aus sd-card/ auf die SD-Karte kopieren und neu flashen.")
+    print("Jetzt die Ordner 01, 02, 03 und mp3 aus sd-card/ auf die SD-Karte kopieren und neu flashen.")
 
 
 if __name__ == "__main__":

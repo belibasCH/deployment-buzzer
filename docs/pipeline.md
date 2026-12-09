@@ -51,9 +51,10 @@ den Befehl einmal mit `&buzzer` definieren und in den anderen mit `*buzzer` wied
 (siehe Beispiel).
 
 Die Nachricht hat das Format `repo|bitbucket-uuid|git-autor`. Daraus macht der Buzzer die
-Sprachansage („Neue Pipeline in … Angestossen von …“) und spielt danach das Lied –
-Einrichtung der Ansagen: [voice.md](voice.md). Jede andere Nachricht spielt ebenfalls das Lied,
-mit der Ansage „Neue Pipeline gestartet.“
+Durchsage („Ich bitte um eure Aufmerksamkeit. … hat die Pipeline im Repository … ausgelöst.
+Wir wünschen viel Erfolg.“) und spielt danach das Lied – Einrichtung: [voice.md](voice.md).
+Unbekannte Personen und Repos werden allgemein angesagt („Jemand …“, „… in einem unbekannten
+Repository …“).
 
 ### 5. Testen
 

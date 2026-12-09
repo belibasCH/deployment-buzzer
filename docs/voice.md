@@ -1,8 +1,21 @@
 # Sprachansage mit ElevenLabs
 
-Startet eine Pipeline, sagt der Buzzer zuerst an, wo und von wem – dann kommt das Lied:
+Startet eine Pipeline, macht der Buzzer zuerst eine Durchsage – dann kommt das Lied:
 
-> „Neue Pipeline in Webshop. Angestossen von Anna.“ – dann das Lied.
+> „Ich bitte um eure Aufmerksamkeit. Anna Muster hat die Pipeline im Repository Webshop
+> ausgelöst. Wir wünschen viel Erfolg.“
+
+Die Durchsage besteht aus vier Bausteinen, die nacheinander abgespielt werden:
+
+| Baustein | Beispiel | Ordner auf der SD-Karte |
+| --- | --- | --- |
+| Intro | „Ich bitte um eure Aufmerksamkeit.“ | `03/001.mp3` |
+| Person | „Anna Muster hat die Pipeline“ | `02/002.mp3` … |
+| Repo | „im Repository Webshop ausgelöst.“ | `01/002.mp3` … |
+| Outro | „Wir wünschen viel Erfolg.“ | `03/002.mp3` |
+
+Zwischen den Bausteinen entsteht eine kurze Pause (ca. eine halbe Sekunde) – klingt wie eine
+Lautsprecherdurchsage. Alle Texte lassen sich in `voices.toml` unter `[texts]` ändern.
 
 Die Ansagen werden **einmal vorab** mit [ElevenLabs](https://elevenlabs.io) erzeugt und liegen
 als MP3 auf der SD-Karte. Der Buzzer braucht dafür keine zusätzliche Hardware, und pro
@@ -11,18 +24,17 @@ Pipeline fallen keine Kosten an.
 ## Ablauf
 
 ```
-Pipeline ─▶ "webshop|{uuid}|Anna Muster" ─▶ ntfy ─▶ ESP32
-                                                      │ sucht in voice_map.h
-                                                      ▼
-                         01/003.mp3 ─▶ 02/001.mp3 ─▶ mp3/0001.mp3
-                         "…in Webshop." "…von Anna."   Lied
+Pipeline ─▶ "webshop|{uuid}|Anna Muster" ─▶ ntfy ─▶ ESP32 (sucht in voice_map.h)
+                                                      │
+   03/001 ─▶ 02/002 ─▶ 01/003 ─▶ 03/002 ─▶ mp3/0001  ◀─┘
+   Intro     Person    Repo      Outro     Lied
 ```
 
 - **Repo** wird über den Bitbucket-Slug erkannt (`BITBUCKET_REPO_SLUG`).
 - **Person** wird zuerst über die Bitbucket-UUID (`BITBUCKET_STEP_TRIGGERER_UUID`) gesucht,
   danach über den Git-Autor des letzten Commits. Gross-/Kleinschreibung spielt keine Rolle.
-- **Unbekanntes Repo:** Ansage „Neue Pipeline gestartet.“
-- **Unbekannte Person:** keine Personen-Ansage, nur Repo und Lied.
+- **Unbekannte Person:** „Jemand hat die Pipeline …“
+- **Unbekanntes Repo:** „… in einem unbekannten Repository ausgelöst.“
 
 ## Einrichtung
 
@@ -36,8 +48,8 @@ slug = "webshop"            # wie in Bitbucket
 say  = "Webshop"            # so wird es ausgesprochen
 
 [[people]]
-say   = "Anna"
-match = ["Anna Muster", "{1a2b3c4d-...}"]   # Git-Autor und/oder Bitbucket-UUID
+say   = "Anna Muster"                  # Vorname Nachname, so wird angesagt
+match = ["amuster", "{1a2b3c4d-...}"]  # zusätzlich: Git-Autor und/oder Bitbucket-UUID
 ```
 
 **Woher kommt die UUID?** Am einfachsten: Pipeline einmal laufen lassen. Der ESP32 schreibt
@@ -61,7 +73,7 @@ ELEVENLABS_API_KEY=sk_... python3 scripts/generate_voices.py
 
 Das Script (nur Python-Standardbibliothek, ab Python 3.11)
 
-- erzeugt `sd-card/01/*.mp3` (Repos) und `sd-card/02/*.mp3` (Personen),
+- erzeugt `sd-card/01/*.mp3` (Repos), `sd-card/02/*.mp3` (Personen) und `sd-card/03/*.mp3` (Intro, Outro),
 - erzeugt nur neue oder geänderte Texte – bestehende Clips kosten kein Guthaben,
 - schreibt `firmware/deployment_buzzer/voice_map.h` (Zuordnung Name → Clip).
 
@@ -69,7 +81,7 @@ Ohne API-Key prüfen, was entstehen würde: `python3 scripts/generate_voices.py 
 
 ### 4. SD-Karte und Firmware aktualisieren
 
-1. Ordner `01`, `02` und `mp3` aus `sd-card/` auf die SD-Karte kopieren (Hauptverzeichnis).
+1. Ordner `01`, `02`, `03` und `mp3` aus `sd-card/` auf die SD-Karte kopieren (Hauptverzeichnis).
 2. Firmware neu flashen, damit die neue `voice_map.h` drin ist.
 3. `voice_map.h` und `voices.toml` einchecken. Die MP3s selbst nicht (stehen in `.gitignore`).
 
@@ -88,8 +100,14 @@ BUZZER_TOPIC=buzzer-... ./scripts/trigger.sh "webshop||Anna Muster"
 
 `ANNOUNCE_PIPELINE = false` in `config.h` – dann spielt die Pipeline nur das Lied.
 
+## Sauberere Übergänge
+
+Wer die Pause zwischen Person und Repo nicht mag, kann pro Kombination aus Person und Repo
+einen ganzen Satz erzeugen. Das klingt flüssiger, braucht aber Personen × Repos Clips
+(10 × 10 = 100) und entsprechend mehr ElevenLabs-Guthaben. Lässt sich bei Bedarf nachrüsten.
+
 ## Kosten
 
-Jede Ansage ist ein kurzer Satz (rund 25–35 Zeichen). Zehn Repos und zehn Personen sind
-zusammen etwa 600 Zeichen, das ist ein sehr kleiner Teil eines ElevenLabs-Kontingents.
+Jeder Baustein ist kurz (rund 25–45 Zeichen). Zehn Repos und zehn Personen sind
+zusammen etwa 800 Zeichen, das ist ein sehr kleiner Teil eines ElevenLabs-Kontingents.
 Bezahlt wird nur beim Erzeugen, nicht beim Abspielen.

@@ -1,8 +1,9 @@
 // ---------------------------------------------------------------
 // Deployment-Buzzer
 // Knopf drücken -> Lied.
-// Pipeline startet -> Ansage "Neue Pipeline in <Repo>. Angestossen
-// von <Person>." und danach das Lied (über ntfy, optional).
+// Pipeline startet -> Ansage "Ich bitte um eure Aufmerksamkeit.
+// <Person> hat die Pipeline im Repository <Repo> ausgelöst. Wir
+// wünschen viel Erfolg." und danach das Lied (über ntfy, optional).
 //
 // Hardware: ESP32 + DFPlayer Mini + Arcade-Taster mit LED
 // Bibliothek: DFRobotDFPlayerMini (Arduino Library Manager)
@@ -57,7 +58,7 @@ struct Clip {
   int track;
 };
 
-constexpr int QUEUE_SIZE = 4;
+constexpr int QUEUE_SIZE = 6;
 constexpr unsigned long CLIP_START_GRACE_MS = 500;  // bis BUSY reagiert
 
 Clip queue[QUEUE_SIZE];
@@ -156,21 +157,26 @@ void onPipelineMessage(const String& message) {
   clearQueue();
 
   if (ANNOUNCE_PIPELINE) {
+    // "Ich bitte um eure Aufmerksamkeit. <Person> hat die Pipeline
+    //  im Repository <Repo> ausgelöst. Wir wünschen viel Erfolg."
+    int personTrack = lookupVoice(VOICE_PEOPLE, uuid);
+    if (!personTrack) personTrack = lookupVoice(VOICE_PEOPLE, author);
+    if (!personTrack) {
+      Serial.printf("Unbekannte Person: UUID '%s', Autor '%s' (in voices.toml ergänzen)\n",
+                    uuid.c_str(), author.c_str());
+      personTrack = VOICE_PERSON_UNKNOWN;
+    }
+
     int repoTrack = lookupVoice(VOICE_REPOS, repo);
     if (!repoTrack) {
       Serial.printf("Unbekanntes Repo: '%s' (in voices.toml ergänzen)\n", repo.c_str());
       repoTrack = VOICE_REPO_UNKNOWN;
     }
-    enqueue(VOICE_FOLDER_REPOS, repoTrack);
 
-    int personTrack = lookupVoice(VOICE_PEOPLE, uuid);
-    if (!personTrack) personTrack = lookupVoice(VOICE_PEOPLE, author);
-    if (personTrack) {
-      enqueue(VOICE_FOLDER_PEOPLE, personTrack);
-    } else {
-      Serial.printf("Unbekannte Person: UUID '%s', Autor '%s' (in voices.toml ergänzen)\n",
-                    uuid.c_str(), author.c_str());
-    }
+    enqueue(VOICE_FOLDER_FIXED, VOICE_INTRO);
+    enqueue(VOICE_FOLDER_PEOPLE, personTrack);
+    enqueue(VOICE_FOLDER_REPOS, repoTrack);
+    enqueue(VOICE_FOLDER_FIXED, VOICE_OUTRO);
   }
 
   enqueue(0, TRACK);

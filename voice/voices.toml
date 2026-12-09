@@ -1,9 +1,15 @@
 # Sprachansagen für den Deployment-Buzzer
 #
+# Ansage beim Pipeline-Start (vier Bausteine, dann das Lied):
+#   "Ich bitte um eure Aufmerksamkeit."            intro
+#   "Anna Muster hat die Pipeline"                  person
+#   "im Repository Webshop ausgelöst."              repo
+#   "Wir wünschen viel Erfolg."                     outro
+#
 # Nach jeder Änderung:
 #   ELEVENLABS_API_KEY=... python3 scripts/generate_voices.py
 # Das Script erzeugt nur neue oder geänderte Clips (spart Guthaben),
-# schreibt sie nach sd-card/01 und sd-card/02 und aktualisiert
+# schreibt sie nach sd-card/01, 02, 03 und aktualisiert
 # firmware/deployment_buzzer/voice_map.h. Danach SD-Karte neu bespielen
 # und Firmware neu flashen.
 
@@ -15,9 +21,12 @@ model_id = "eleven_multilingual_v2"
 
 [texts]
 # {name} wird durch "say" ersetzt
-repo         = "Neue Pipeline in {name}."
-unknown_repo = "Neue Pipeline gestartet."
-person       = "Angestossen von {name}."
+intro          = "Ich bitte um eure Aufmerksamkeit."
+person         = "{name} hat die Pipeline"
+unknown_person = "Jemand hat die Pipeline"
+repo           = "im Repository {name} ausgelöst."
+unknown_repo   = "in einem unbekannten Repository ausgelöst."
+outro          = "Wir wünschen viel Erfolg."
 
 # Repositories: slug = Name wie in Bitbucket (BITBUCKET_REPO_SLUG),
 # say = so wird es ausgesprochen
@@ -29,13 +38,13 @@ say  = "Deployment Buzzer"
 slug = "webshop"          # Beispiel – ersetzen
 say  = "Webshop"
 
-# Personen: say = so wird der Name angesagt,
+# Personen: say = so wird der Name angesagt (Vorname Nachname),
 # match = woran die Person erkannt wird: Bitbucket-UUID (mit {}) und/oder
 # Git-Autorname. Unbekannte Werte zeigt der ESP32 im seriellen Monitor an.
 [[people]]
-say   = "Anna"            # Beispiel – ersetzen
-match = ["Anna Muster", "{00000000-0000-0000-0000-000000000001}"]
+say   = "Anna Muster"     # Beispiel – ersetzen
+match = ["{00000000-0000-0000-0000-000000000001}"]
 
 [[people]]
-say   = "Marco"           # Beispiel – ersetzen
-match = ["Marco Beispiel"]
+say   = "Marco Beispiel"  # Beispiel – ersetzen
+match = ["mbeispiel"]
