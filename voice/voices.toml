@@ -2,8 +2,8 @@
 #
 # Ansage beim Pipeline-Start (vier Bausteine, dann das Lied):
 #   "Ich bitte um eure Aufmerksamkeit."            intro
-#   "Anna Muster hat die Pipeline"                  person
-#   "im Repository Webshop ausgelöst."              repo
+#   "Anna Muster hat ein Deployment"                 person
+#   "im Repository Webshop gestartet."              repo
 #   "Wir wünschen viel Erfolg."                     outro
 #
 # Nach jeder Änderung:
@@ -22,10 +22,10 @@ model_id = "eleven_multilingual_v2"
 [texts]
 # {name} wird durch "say" ersetzt
 intro          = "Ich bitte um eure Aufmerksamkeit."
-person         = "{name} hat die Pipeline"
-unknown_person = "Jemand hat die Pipeline"
-repo           = "im Repository {name} ausgelöst."
-unknown_repo   = "in einem unbekannten Repository ausgelöst."
+person         = "{name} hat ein Deployment"
+unknown_person = "Jemand hat ein Deployment"
+repo           = "im Repository {name} gestartet."
+unknown_repo   = "in einem unbekannten Repository gestartet."
 outro          = "Wir wünschen viel Erfolg."
 
 # Repositories: slug = Name wie in Bitbucket (BITBUCKET_REPO_SLUG),

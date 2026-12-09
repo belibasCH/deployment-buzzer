@@ -51,7 +51,7 @@ den Befehl einmal mit `&buzzer` definieren und in den anderen mit `*buzzer` wied
 (siehe Beispiel).
 
 Die Nachricht hat das Format `repo|bitbucket-uuid|git-autor`. Daraus macht der Buzzer die
-Durchsage („Ich bitte um eure Aufmerksamkeit. … hat die Pipeline im Repository … ausgelöst.
+Durchsage („Ich bitte um eure Aufmerksamkeit. … hat ein Deployment im Repository … gestartet.
 Wir wünschen viel Erfolg.“) und spielt danach das Lied – Einrichtung: [voice.md](voice.md).
 Unbekannte Personen und Repos werden allgemein angesagt („Jemand …“, „… in einem unbekannten
 Repository …“).

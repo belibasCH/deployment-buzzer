@@ -2,16 +2,16 @@
 
 Startet eine Pipeline, macht der Buzzer zuerst eine Durchsage – dann kommt das Lied:
 
-> „Ich bitte um eure Aufmerksamkeit. Anna Muster hat die Pipeline im Repository Webshop
-> ausgelöst. Wir wünschen viel Erfolg.“
+> „Ich bitte um eure Aufmerksamkeit. Anna Muster hat ein Deployment im Repository Webshop
+> gestartet. Wir wünschen viel Erfolg.“
 
 Die Durchsage besteht aus vier Bausteinen, die nacheinander abgespielt werden:
 
 | Baustein | Beispiel | Ordner auf der SD-Karte |
 | --- | --- | --- |
 | Intro | „Ich bitte um eure Aufmerksamkeit.“ | `03/001.mp3` |
-| Person | „Anna Muster hat die Pipeline“ | `02/002.mp3` … |
-| Repo | „im Repository Webshop ausgelöst.“ | `01/002.mp3` … |
+| Person | „Anna Muster hat ein Deployment“ | `02/002.mp3` … |
+| Repo | „im Repository Webshop gestartet.“ | `01/002.mp3` … |
 | Outro | „Wir wünschen viel Erfolg.“ | `03/002.mp3` |
 
 Zwischen den Bausteinen entsteht eine kurze Pause (ca. eine halbe Sekunde) – klingt wie eine
@@ -33,8 +33,8 @@ Pipeline ─▶ "webshop|{uuid}|Anna Muster" ─▶ ntfy ─▶ ESP32 (sucht in 
 - **Repo** wird über den Bitbucket-Slug erkannt (`BITBUCKET_REPO_SLUG`).
 - **Person** wird zuerst über die Bitbucket-UUID (`BITBUCKET_STEP_TRIGGERER_UUID`) gesucht,
   danach über den Git-Autor des letzten Commits. Gross-/Kleinschreibung spielt keine Rolle.
-- **Unbekannte Person:** „Jemand hat die Pipeline …“
-- **Unbekanntes Repo:** „… in einem unbekannten Repository ausgelöst.“
+- **Unbekannte Person:** „Jemand hat ein Deployment …“
+- **Unbekanntes Repo:** „… in einem unbekannten Repository gestartet.“
 
 ## Einrichtung
 

@@ -2,7 +2,7 @@
 // Deployment-Buzzer
 // Knopf drücken -> Lied.
 // Pipeline startet -> Ansage "Ich bitte um eure Aufmerksamkeit.
-// <Person> hat die Pipeline im Repository <Repo> ausgelöst. Wir
+// <Person> hat ein Deployment im Repository <Repo> gestartet. Wir
 // wünschen viel Erfolg." und danach das Lied (über ntfy, optional).
 //
 // Hardware: ESP32 + DFPlayer Mini + Arcade-Taster mit LED
@@ -157,8 +157,8 @@ void onPipelineMessage(const String& message) {
   clearQueue();
 
   if (ANNOUNCE_PIPELINE) {
-    // "Ich bitte um eure Aufmerksamkeit. <Person> hat die Pipeline
-    //  im Repository <Repo> ausgelöst. Wir wünschen viel Erfolg."
+    // "Ich bitte um eure Aufmerksamkeit. <Person> hat ein Deployment
+    //  im Repository <Repo> gestartet. Wir wünschen viel Erfolg."
     int personTrack = lookupVoice(VOICE_PEOPLE, uuid);
     if (!personTrack) personTrack = lookupVoice(VOICE_PEOPLE, author);
     if (!personTrack) {

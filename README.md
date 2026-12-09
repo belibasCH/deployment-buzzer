@@ -9,7 +9,7 @@ Holzwürfel (160 mm), ESP32, DFPlayer Mini, 5 V aus einem USB-Netzteil.
 - Taster-LED leuchtet bei Bereitschaft, blinkt während der Musik
 - Schnelles Blinken = Fehler (SD-Karte oder Verkabelung prüfen)
 - 3 Sekunden Sperre gegen Dauerdrücken
-- Optional: Jede Bitbucket-Pipeline löst beim Start eine Durchsage aus („Ich bitte um eure Aufmerksamkeit. Anna Muster hat die Pipeline im Repository Webshop ausgelöst. Wir wünschen viel Erfolg.“), danach das Lied – siehe [docs/pipeline.md](docs/pipeline.md) und [docs/voice.md](docs/voice.md)
+- Optional: Jede Bitbucket-Pipeline löst beim Start eine Durchsage aus („Ich bitte um eure Aufmerksamkeit. Anna Muster hat ein Deployment im Repository Webshop gestartet. Wir wünschen viel Erfolg.“), danach das Lied – siehe [docs/pipeline.md](docs/pipeline.md) und [docs/voice.md](docs/voice.md)
 
 ## Repo-Struktur
 
