@@ -70,6 +70,10 @@ aussuchen und ihre **Voice-ID** in `voices.toml` bei `voice_id` eintragen. Das M
 
 ### 3. Clips erzeugen
 
+API-Key einrichten, am einfachsten mit `npx -y @elevenlabs/cli@latest onboard init` im Repo-Ordner:
+das legt ihn in `.env` ab (steht in `.gitignore`), und das Script liest ihn von dort.
+Alternativ als Umgebungsvariable `ELEVENLABS_API_KEY`.
+
 ```sh
 ELEVENLABS_API_KEY=sk_... python3 scripts/generate_voices.py
 ```

@@ -8,3 +8,5 @@ sd-card/01/
 sd-card/02/
 sd-card/voices.lock.json
 sd-card/03/
+# Local secrets written by `elevenlabs onboard`
+/.env
