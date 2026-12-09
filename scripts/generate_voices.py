@@ -14,17 +14,24 @@ Ablage auf der SD-Karte (DFPlayer-Ordnerformat):
     03/003.mp3          Allgemein ("Ein Deployment wurde gestartet.")
     mp3/0001.mp3        das Lied
 
-Nur Python-Standardbibliothek, ab Python 3.11.
+Nur Python-Standardbibliothek ab Python 3.11; mit Python 3.9/3.10 zusätzlich: pip install tomli.
 """
 
 import argparse
 import json
 import os
 import sys
-import tomllib
 import urllib.error
 import urllib.request
 from pathlib import Path
+
+try:
+    import tomllib  # Python 3.11+
+except ModuleNotFoundError:  # macOS bringt oft Python 3.9 mit
+    try:
+        import tomli as tomllib
+    except ModuleNotFoundError:
+        sys.exit("Python 3.11+ nötig, oder vorher: python3 -m pip install --user tomli")
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "voice" / "voices.toml"

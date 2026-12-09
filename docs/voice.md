@@ -74,7 +74,7 @@ aussuchen und ihre **Voice-ID** in `voices.toml` bei `voice_id` eintragen. Das M
 ELEVENLABS_API_KEY=sk_... python3 scripts/generate_voices.py
 ```
 
-Das Script (nur Python-Standardbibliothek, ab Python 3.11)
+Das Script (Python 3.11+, oder ältere Versionen mit `python3 -m pip install --user tomli`)
 
 - erzeugt `sd-card/01/*.mp3` (Repos), `sd-card/02/*.mp3` (Personen) und `sd-card/03/*.mp3` (Intro, Outro),
 - erzeugt nur neue oder geänderte Texte – bestehende Clips kosten kein Guthaben,
