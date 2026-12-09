@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------
 // Deployment-Buzzer
-// Grosser roter Knopf drücken -> zufälliges Lied von der SD-Karte.
-// Optional: Bitbucket-Pipeline löst den Sound über ntfy aus.
+// Grosser roter Knopf drücken -> Lied von der SD-Karte.
+// Optional: Bitbucket-Pipeline löst das Lied beim Start über ntfy aus.
 //
 // Hardware: ESP32 + DFPlayer Mini + Arcade-Taster mit LED
 // Bibliothek: DFRobotDFPlayerMini (Arduino Library Manager)
@@ -42,18 +42,13 @@ bool isPlaying() {
   return digitalRead(PIN_BUSY) == LOW;
 }
 
-int randomTrack() {
-  return random(1, NUM_TRACKS + 1);
-}
-
-void playTrack(int track, Source source) {
+void playSong(Source source) {
   if (!playerReady) {
     Serial.println("DFPlayer nicht bereit – Sound ignoriert");
     return;
   }
-  if (track <= 0) track = randomTrack();
-  player.playMp3Folder(track);  // spielt /mp3/000X.mp3
-  onSoundPlayed(source, track);
+  player.playMp3Folder(TRACK);  // spielt /mp3/0001.mp3
+  onSoundPlayed(source, TRACK);
 }
 
 // ---------------------------------------------------------------
@@ -67,30 +62,17 @@ void handleButton() {
   if (SECOND_PRESS_STOPS && isPlaying()) {
     player.stop();
   } else {
-    playTrack(randomTrack(), Source::Button);
+    playSong(Source::Button);
   }
 }
 
 // ---------------------------------------------------------------
-// Pipeline (Nachricht von ntfy)
+// Pipeline (Nachricht von ntfy). Der Inhalt ist egal:
+// jede Nachricht auf dem Topic spielt das Lied.
 // ---------------------------------------------------------------
-void onPipelineMessage(const String& raw) {
-  String msg = raw;
-  msg.trim();
-  msg.toLowerCase();
-  Serial.println("Pipeline-Nachricht: " + msg);
-
-  int track;
-  if (msg == "success" || msg == "successful" || msg == "deployed") {
-    track = PIPELINE_SUCCESS_TRACK;
-  } else if (msg == "failure" || msg == "failed" || msg == "error") {
-    track = PIPELINE_FAILURE_TRACK;
-  } else if (msg.toInt() > 0) {
-    track = msg.toInt();
-  } else {
-    track = 0;  // zufällig
-  }
-  playTrack(track, Source::Pipeline);
+void onPipelineMessage(const String& message) {
+  Serial.println("Pipeline gestartet: " + message);
+  playSong(Source::Pipeline);
 }
 
 void setupPipeline() {
@@ -136,7 +118,6 @@ void setup() {
     Serial.println("DFPlayer nicht gefunden: SD-Karte und Kabel pruefen");
   }
 
-  randomSeed(esp_random());
   setupPipeline();
 }
 

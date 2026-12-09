@@ -1,4 +1,4 @@
-# Sound aus der Bitbucket-Pipeline auslösen
+# Lied beim Start der Bitbucket-Pipeline abspielen
 
 Die Pipeline läuft in der Cloud und kann den ESP32 im Büronetz nicht direkt erreichen.
 Darum läuft die Nachricht über [ntfy](https://ntfy.sh), einen einfachen Push-Dienst:
@@ -37,34 +37,27 @@ Unter **Repository settings → Repository variables** (oder als Workspace-Varia
 
 ### 4. Pipeline erweitern
 
-Im Deploy-Step einen `after-script`-Block ergänzen
+Als **ersten Befehl im ersten Step** einfügen – dann läuft das Lied, sobald die Pipeline startet
 (vollständiges Beispiel: [pipeline/bitbucket-pipelines.example.yml](../pipeline/bitbucket-pipelines.example.yml)):
 
 ```yaml
-after-script:
-  - |
-    if [ "$BITBUCKET_EXIT_CODE" -eq 0 ]; then STATUS=success; else STATUS=failure; fi
-    curl -s -m 10 -d "$STATUS" "https://ntfy.sh/$BUZZER_TOPIC" > /dev/null || true
+script:
+  - curl -s -m 10 -d "Pipeline $BITBUCKET_REPO_SLUG $BITBUCKET_BUILD_NUMBER" "https://ntfy.sh/$BUZZER_TOPIC" > /dev/null || true
+  - ./build.sh
 ```
+
+Hat die `bitbucket-pipelines.yml` mehrere Pipelines (default, branches, pull-requests),
+den Befehl einmal mit `&buzzer` definieren und in den anderen mit `*buzzer` wiederverwenden
+(siehe Beispiel).
+
+Der Inhalt der Nachricht ist egal – jede Nachricht auf dem Topic spielt das Lied.
+Repo-Name und Build-Nummer erscheinen nur im seriellen Monitor.
 
 ### 5. Testen
 
 ```sh
-BUZZER_TOPIC=buzzer-... ./scripts/trigger.sh          # Erfolg
-BUZZER_TOPIC=buzzer-... ./scripts/trigger.sh failure  # Fehlschlag
+BUZZER_TOPIC=buzzer-... ./scripts/trigger.sh
 ```
-
-## Nachrichten
-
-| Nachricht | Sound |
-| --- | --- |
-| `success`, `successful`, `deployed` | `PIPELINE_SUCCESS_TRACK` (Standard: zufälliges Knopf-Lied) |
-| `failure`, `failed`, `error` | `PIPELINE_FAILURE_TRACK` (Standard: `0004.mp3`) |
-| eine Zahl, z. B. `2` | genau dieses Lied (`0002.mp3`) |
-| alles andere | zufälliges Knopf-Lied |
-
-Die Zuordnung steht in `config.h`. Für den Fehler-Sound `0004.mp3` auf die SD-Karte legen,
-z. B. eine „Sad Trombone“.
 
 ## Gut zu wissen
 
@@ -74,6 +67,7 @@ z. B. eine „Sad Trombone“.
 - **Öffentlicher Server:** ntfy.sh ist öffentlich und gratis, Topics sind nur durch ihren
   Namen geschützt. Wer mehr Kontrolle will, betreibt ntfy selbst (ein Docker-Container)
   und trägt den eigenen Host als `NTFY_HOST` ein.
-- **Verpasste Nachrichten:** Ist der Buzzer gerade offline, wird ein Deployment in dieser
+- **Verpasste Nachrichten:** Ist der Buzzer gerade offline, wird eine Pipeline in dieser
   Zeit nicht nachgespielt. Gewollt – niemand will morgens zehn Jingles hintereinander.
+- **Viele Pipelines:** Starten mehrere Pipelines kurz hintereinander, beginnt das Lied jeweils neu.
 - **Ohne `secrets.h`** läuft der Buzzer weiter nur mit dem Knopf.

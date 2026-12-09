@@ -5,11 +5,11 @@ Holzwürfel (160 mm), ESP32, DFPlayer Mini, 5 V aus einem USB-Netzteil.
 
 ## Funktion
 
-- Taster drücken → zufälliges MP3 von der SD-Karte wird abgespielt
+- Taster drücken → das Lied (`0001.mp3`) von der SD-Karte läuft
 - Taster-LED leuchtet bei Bereitschaft, blinkt während der Musik
 - Schnelles Blinken = Fehler (SD-Karte oder Verkabelung prüfen)
 - 3 Sekunden Sperre gegen Dauerdrücken
-- Optional: Bitbucket-Pipeline löst den Sound aus (Erfolg und Fehlschlag mit eigenem Sound) – siehe [docs/pipeline.md](docs/pipeline.md)
+- Optional: Jede Bitbucket-Pipeline spielt das Lied direkt beim Start – siehe [docs/pipeline.md](docs/pipeline.md)
 
 ## Repo-Struktur
 
@@ -17,7 +17,7 @@ Holzwürfel (160 mm), ESP32, DFPlayer Mini, 5 V aus einem USB-Netzteil.
 firmware/
   deployment_buzzer/
     deployment_buzzer.ino   Hauptprogramm
-    config.h                Pins, Lautstärke, Anzahl Lieder, Pipeline-Sounds
+    config.h                Pins, Lautstärke, Verhalten
     ntfy_listener.*         Empfang der Pipeline-Nachrichten (ntfy)
     secrets.example.h       Vorlage für WLAN und ntfy-Topic
   platformio.ini            optional: Build mit PlatformIO
@@ -39,7 +39,7 @@ scripts/
 1. Boardverwalter: **esp32 by Espressif** installieren, Board **ESP32 Dev Module** wählen.
 2. Bibliotheksverwalter: **DFRobotDFPlayerMini** installieren.
 3. `firmware/deployment_buzzer/deployment_buzzer.ino` öffnen.
-4. In `config.h` die Anzahl Lieder (`NUM_TRACKS`) und die Lautstärke anpassen.
+4. In `config.h` bei Bedarf die Lautstärke anpassen.
 5. Hochladen. Zum Flashen das externe Netzteil abziehen und nur USB vom Laptop verwenden.
 
 Alternativ mit PlatformIO: `cd firmware && pio run -t upload`
@@ -47,9 +47,8 @@ Alternativ mit PlatformIO: `cd firmware && pio run -t upload`
 ### 2. SD-Karte vorbereiten
 
 - microSD (max. 32 GB) als **FAT32** formatieren
-- Ordner `mp3` anlegen, Lieder als `0001.mp3`, `0002.mp3`, … hineinkopieren
-- Für den Pipeline-Fehler-Sound zusätzlich `0004.mp3` (einstellbar in `config.h`)
-- Tipp: Lieder auf 10–20 s kürzen, Bass unter ca. 150 Hz abschneiden und normalisieren (z. B. Audacity) – klingt auf dem kleinen Lautsprecher lauter und klarer
+- Ordner `mp3` anlegen, das Lied als `0001.mp3` hineinkopieren
+- Tipp: Lied auf 10–20 s kürzen, Bass unter ca. 150 Hz abschneiden und normalisieren (z. B. Audacity) – klingt auf dem kleinen Lautsprecher lauter und klarer
 - macOS legt versteckte `._`-Dateien an, die der DFPlayer als Lieder zählt – vor dem Auswerfen `dot_clean /Volumes/<KARTE>` ausführen
 
 ### 3. Verdrahten
@@ -60,8 +59,8 @@ Siehe [docs/wiring.md](docs/wiring.md).
 
 Der Erweiterungspunkt ist `onSoundPlayed()` in der `.ino`-Datei.
 
-- [x] Bitbucket-Pipeline löst Sound aus (ntfy)
-- [x] Unterschiedliche Lieder für Erfolg und Fehlschlag
+- [x] Bitbucket-Pipeline spielt das Lied beim Start (ntfy)
+- [ ] Eigener Sound für fehlgeschlagene Pipelines
 - [ ] Slack-/Teams-Nachricht per Webhook beim Drücken
 - [ ] Echtes Deployment auslösen (mit Schutzklappe oder Schlüsselschalter!)
 - [ ] Lautstärkeregler per Potentiometer
