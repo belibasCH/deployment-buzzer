@@ -1,6 +1,7 @@
 #!/usr/bin/env sh
 # Buzzer von Hand auslösen, z. B. zum Testen.
 #   BUZZER_TOPIC=buzzer-abc123 ./scripts/trigger.sh
+#   BUZZER_TOPIC=buzzer-abc123 ./scripts/trigger.sh "webshop||Anna Muster"   (repo|uuid|autor)
 set -eu
 
 : "${BUZZER_TOPIC:?BUZZER_TOPIC setzen}"

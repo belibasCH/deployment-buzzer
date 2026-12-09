@@ -1,0 +1,41 @@
+# Sprachansagen für den Deployment-Buzzer
+#
+# Nach jeder Änderung:
+#   ELEVENLABS_API_KEY=... python3 scripts/generate_voices.py
+# Das Script erzeugt nur neue oder geänderte Clips (spart Guthaben),
+# schreibt sie nach sd-card/01 und sd-card/02 und aktualisiert
+# firmware/deployment_buzzer/voice_map.h. Danach SD-Karte neu bespielen
+# und Firmware neu flashen.
+
+[elevenlabs]
+# Stimme aus der ElevenLabs Voice Library (Voice-ID), kann auch per
+# Umgebungsvariable ELEVENLABS_VOICE_ID gesetzt werden.
+voice_id = ""
+model_id = "eleven_multilingual_v2"
+
+[texts]
+# {name} wird durch "say" ersetzt
+repo         = "Neue Pipeline in {name}."
+unknown_repo = "Neue Pipeline gestartet."
+person       = "Angestossen von {name}."
+
+# Repositories: slug = Name wie in Bitbucket (BITBUCKET_REPO_SLUG),
+# say = so wird es ausgesprochen
+[[repos]]
+slug = "deployment-buzzer"
+say  = "Deployment Buzzer"
+
+[[repos]]
+slug = "webshop"          # Beispiel – ersetzen
+say  = "Webshop"
+
+# Personen: say = so wird der Name angesagt,
+# match = woran die Person erkannt wird: Bitbucket-UUID (mit {}) und/oder
+# Git-Autorname. Unbekannte Werte zeigt der ESP32 im seriellen Monitor an.
+[[people]]
+say   = "Anna"            # Beispiel – ersetzen
+match = ["Anna Muster", "{00000000-0000-0000-0000-000000000001}"]
+
+[[people]]
+say   = "Marco"           # Beispiel – ersetzen
+match = ["Marco Beispiel"]

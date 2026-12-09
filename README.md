@@ -9,7 +9,7 @@ Holzwürfel (160 mm), ESP32, DFPlayer Mini, 5 V aus einem USB-Netzteil.
 - Taster-LED leuchtet bei Bereitschaft, blinkt während der Musik
 - Schnelles Blinken = Fehler (SD-Karte oder Verkabelung prüfen)
 - 3 Sekunden Sperre gegen Dauerdrücken
-- Optional: Jede Bitbucket-Pipeline spielt das Lied direkt beim Start – siehe [docs/pipeline.md](docs/pipeline.md)
+- Optional: Jede Bitbucket-Pipeline löst beim Start eine Ansage aus („Neue Pipeline in Webshop. Angestossen von Anna.“), danach das Lied – siehe [docs/pipeline.md](docs/pipeline.md) und [docs/voice.md](docs/voice.md)
 
 ## Repo-Struktur
 
@@ -19,17 +19,21 @@ firmware/
     deployment_buzzer.ino   Hauptprogramm
     config.h                Pins, Lautstärke, Verhalten
     ntfy_listener.*         Empfang der Pipeline-Nachrichten (ntfy)
+    voice_map.h             Zuordnung Repo/Person → Ansage (generiert)
     secrets.example.h       Vorlage für WLAN und ntfy-Topic
   platformio.ini            optional: Build mit PlatformIO
-sd-card/mp3/                Vorlage für die SD-Karte
+sd-card/                    Inhalt der SD-Karte (mp3/, 01/, 02/)
+voice/voices.toml           Repos, Personen und Texte für die Ansagen
 docs/
   wiring.md                 Verdrahtung und Pin-Tabelle
   parts.md                  Teileliste und Gehäuse (Würfel 160 mm)
-  pipeline.md               Sound aus der Bitbucket-Pipeline auslösen
+  pipeline.md               Ansage und Lied aus der Bitbucket-Pipeline
+  voice.md                  Sprachansagen mit ElevenLabs einrichten
 pipeline/
   bitbucket-pipelines.example.yml
 scripts/
   trigger.sh                Buzzer von Hand auslösen (Test)
+  generate_voices.py        Ansagen mit ElevenLabs erzeugen
 ```
 
 ## Schnellstart
@@ -60,6 +64,7 @@ Siehe [docs/wiring.md](docs/wiring.md).
 Der Erweiterungspunkt ist `onSoundPlayed()` in der `.ino`-Datei.
 
 - [x] Bitbucket-Pipeline spielt das Lied beim Start (ntfy)
+- [x] Sprachansage: Repo und Person (ElevenLabs)
 - [ ] Eigener Sound für fehlgeschlagene Pipelines
 - [ ] Slack-/Teams-Nachricht per Webhook beim Drücken
 - [ ] Echtes Deployment auslösen (mit Schutzklappe oder Schlüsselschalter!)

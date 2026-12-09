@@ -4,3 +4,6 @@ secrets.h
 build/
 .DS_Store
 sd-card/mp3/*.mp3
+sd-card/01/
+sd-card/02/
+sd-card/voices.lock.json

@@ -16,6 +16,10 @@ constexpr int PIN_DF_TX    = 17;  // ESP32 TX2  -> 1 kΩ -> DFPlayer RX
 constexpr int TRACK        = 1;
 constexpr int VOLUME       = 22;  // 0..30
 
+// Sprachansage vor dem Lied, wenn die Pipeline auslöst
+// (Clips aus voice/voices.toml, erzeugt mit scripts/generate_voices.py)
+constexpr bool ANNOUNCE_PIPELINE = true;
+
 // Verhalten
 constexpr unsigned long COOLDOWN_MS        = 3000;  // Sperre gegen Dauerdrücken
 constexpr bool          SECOND_PRESS_STOPS = false; // true: erneuter Druck stoppt die Musik

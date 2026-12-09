@@ -4,8 +4,9 @@
 #   Repository settings > Repository variables
 # oder für alle Repos unter Workspace settings > Workspace variables.
 #
-# Der Buzzer-Befehl ist der erste im ersten Step, das Lied läuft also
-# sobald die Pipeline loslegt. "|| true" sorgt dafür, dass ein nicht
+# Der Buzzer-Befehl ist der erste im ersten Step: Sobald die Pipeline
+# loslegt, sagt der Buzzer Repo und Person an und spielt das Lied.
+# Gesendet wird "repo|bitbucket-uuid|git-autor". "|| true" sorgt dafür, dass ein nicht
 # erreichbarer Buzzer nie den Build kaputt macht.
 #
 # &buzzer definiert den Befehl einmal, *buzzer verwendet ihn wieder.
@@ -15,7 +16,7 @@ pipelines:
     - step:
         name: Build
         script:
-          - &buzzer curl -s -m 10 -d "Pipeline $BITBUCKET_REPO_SLUG $BITBUCKET_BUILD_NUMBER" "https://ntfy.sh/$BUZZER_TOPIC" > /dev/null || true
+          - &buzzer curl -s -m 10 -d "$BITBUCKET_REPO_SLUG|$BITBUCKET_STEP_TRIGGERER_UUID|$(git log -1 --format=%an 2>/dev/null)" "https://ntfy.sh/$BUZZER_TOPIC" > /dev/null || true
           - ./build.sh   # euer bisheriges Script
 
   branches:

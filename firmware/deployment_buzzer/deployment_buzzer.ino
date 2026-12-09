@@ -1,7 +1,8 @@
 // ---------------------------------------------------------------
 // Deployment-Buzzer
-// Grosser roter Knopf drücken -> Lied von der SD-Karte.
-// Optional: Bitbucket-Pipeline löst das Lied beim Start über ntfy aus.
+// Knopf drücken -> Lied.
+// Pipeline startet -> Ansage "Neue Pipeline in <Repo>. Angestossen
+// von <Person>." und danach das Lied (über ntfy, optional).
 //
 // Hardware: ESP32 + DFPlayer Mini + Arcade-Taster mit LED
 // Bibliothek: DFRobotDFPlayerMini (Arduino Library Manager)
@@ -11,6 +12,7 @@
 #include <WiFi.h>
 #include "config.h"
 #include "ntfy_listener.h"
+#include "voice_map.h"
 
 // WLAN und Pipeline sind nur aktiv, wenn secrets.h existiert
 // (Vorlage: secrets.example.h). Ohne secrets.h läuft nur der Knopf.
@@ -31,24 +33,69 @@ bool playerReady = false;
 enum class Source { Button, Pipeline };
 
 // ---------------------------------------------------------------
-// Erweiterungspunkt: wird bei jedem abgespielten Sound aufgerufen.
+// Erweiterungspunkt: wird bei jedem Auslösen aufgerufen.
 // Hier später z. B. Slack-Webhook oder Zähler einbauen.
 // ---------------------------------------------------------------
-void onSoundPlayed(Source source, int track) {
-  Serial.printf("%s: Track %d\n", source == Source::Button ? "Knopf" : "Pipeline", track);
+void onTriggered(Source source, const String& repo, const String& person) {
+  if (source == Source::Button) {
+    Serial.println("Knopf gedrückt");
+  } else {
+    Serial.printf("Pipeline: Repo '%s', Person '%s'\n", repo.c_str(), person.c_str());
+  }
 }
 
 bool isPlaying() {
   return digitalRead(PIN_BUSY) == LOW;
 }
 
-void playSong(Source source) {
-  if (!playerReady) {
-    Serial.println("DFPlayer nicht bereit – Sound ignoriert");
-    return;
+// ---------------------------------------------------------------
+// Wiedergabe-Warteschlange: mehrere Clips nacheinander abspielen,
+// ohne loop() zu blockieren.
+// ---------------------------------------------------------------
+struct Clip {
+  int folder;  // 0 = Ordner /mp3, sonst /01, /02 ...
+  int track;
+};
+
+constexpr int QUEUE_SIZE = 4;
+constexpr unsigned long CLIP_START_GRACE_MS = 500;  // bis BUSY reagiert
+
+Clip queue[QUEUE_SIZE];
+int queueLength = 0;
+int queuePos = 0;
+bool clipActive = false;
+unsigned long clipStarted = 0;
+
+void clearQueue() {
+  queueLength = 0;
+  queuePos = 0;
+  clipActive = false;
+}
+
+void enqueue(int folder, int track) {
+  if (queueLength < QUEUE_SIZE) queue[queueLength++] = {folder, track};
+}
+
+bool queueBusy() {
+  return clipActive || queuePos < queueLength;
+}
+
+void updateQueue() {
+  if (clipActive) {
+    if (millis() - clipStarted < CLIP_START_GRACE_MS) return;
+    if (isPlaying()) return;
+    clipActive = false;  // Clip fertig (oder Datei fehlte)
   }
-  player.playMp3Folder(TRACK);  // spielt /mp3/0001.mp3
-  onSoundPlayed(source, TRACK);
+  if (queuePos >= queueLength) return;
+
+  Clip clip = queue[queuePos++];
+  if (clip.folder == 0) {
+    player.playMp3Folder(clip.track);            // /mp3/0001.mp3
+  } else {
+    player.playFolder(clip.folder, clip.track);  // /01/002.mp3
+  }
+  clipActive = true;
+  clipStarted = millis();
 }
 
 // ---------------------------------------------------------------
@@ -59,20 +106,75 @@ void handleButton() {
   if (!pressed || millis() - lastPress < COOLDOWN_MS) return;
   lastPress = millis();
 
-  if (SECOND_PRESS_STOPS && isPlaying()) {
-    player.stop();
-  } else {
-    playSong(Source::Button);
+  if (!playerReady) {
+    Serial.println("DFPlayer nicht bereit – Tastendruck ignoriert");
+    return;
   }
+
+  if (SECOND_PRESS_STOPS && (isPlaying() || queueBusy())) {
+    clearQueue();
+    player.stop();
+    return;
+  }
+
+  clearQueue();
+  enqueue(0, TRACK);
+  onTriggered(Source::Button, "", "");
 }
 
 // ---------------------------------------------------------------
-// Pipeline (Nachricht von ntfy). Der Inhalt ist egal:
-// jede Nachricht auf dem Topic spielt das Lied.
+// Pipeline (Nachricht von ntfy): "repo|uuid|git-autor"
 // ---------------------------------------------------------------
+int lookupVoice(const VoiceEntry* table, String key) {
+  key.trim();
+  key.toLowerCase();
+  if (!key.length()) return 0;
+  for (const VoiceEntry* e = table; e->key; e++) {
+    if (key == e->key) return e->track;
+  }
+  return 0;
+}
+
+String field(const String& message, int index) {
+  int start = 0;
+  for (int i = 0; i < index; i++) {
+    start = message.indexOf('|', start);
+    if (start < 0) return "";
+    start++;
+  }
+  int end = message.indexOf('|', start);
+  return end < 0 ? message.substring(start) : message.substring(start, end);
+}
+
 void onPipelineMessage(const String& message) {
-  Serial.println("Pipeline gestartet: " + message);
-  playSong(Source::Pipeline);
+  if (!playerReady) return;
+
+  String repo = field(message, 0);
+  String uuid = field(message, 1);
+  String author = field(message, 2);
+
+  clearQueue();
+
+  if (ANNOUNCE_PIPELINE) {
+    int repoTrack = lookupVoice(VOICE_REPOS, repo);
+    if (!repoTrack) {
+      Serial.printf("Unbekanntes Repo: '%s' (in voices.toml ergänzen)\n", repo.c_str());
+      repoTrack = VOICE_REPO_UNKNOWN;
+    }
+    enqueue(VOICE_FOLDER_REPOS, repoTrack);
+
+    int personTrack = lookupVoice(VOICE_PEOPLE, uuid);
+    if (!personTrack) personTrack = lookupVoice(VOICE_PEOPLE, author);
+    if (personTrack) {
+      enqueue(VOICE_FOLDER_PEOPLE, personTrack);
+    } else {
+      Serial.printf("Unbekannte Person: UUID '%s', Autor '%s' (in voices.toml ergänzen)\n",
+                    uuid.c_str(), author.c_str());
+    }
+  }
+
+  enqueue(0, TRACK);
+  onTriggered(Source::Pipeline, repo, author);
 }
 
 void setupPipeline() {
@@ -94,7 +196,7 @@ void updateLed() {
   if (!playerReady) {
     // schnelles Blinken = Fehler (SD-Karte / Verkabelung prüfen)
     digitalWrite(PIN_LED, (millis() / 80) % 2);
-  } else if (isPlaying()) {
+  } else if (isPlaying() || queueBusy()) {
     digitalWrite(PIN_LED, (millis() / LED_BLINK_MS) % 2);
   } else {
     digitalWrite(PIN_LED, HIGH);  // bereit
@@ -126,6 +228,7 @@ void loop() {
 #if PIPELINE_ENABLED
   ntfy.loop();
 #endif
+  updateQueue();
   updateLed();
   delay(10);
 }

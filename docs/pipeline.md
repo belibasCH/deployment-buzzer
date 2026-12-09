@@ -1,4 +1,4 @@
-# Lied beim Start der Bitbucket-Pipeline abspielen
+# Ansage und Lied beim Start der Bitbucket-Pipeline
 
 Die Pipeline läuft in der Cloud und kann den ESP32 im Büronetz nicht direkt erreichen.
 Darum läuft die Nachricht über [ntfy](https://ntfy.sh), einen einfachen Push-Dienst:
@@ -42,7 +42,7 @@ Als **ersten Befehl im ersten Step** einfügen – dann läuft das Lied, sobald 
 
 ```yaml
 script:
-  - curl -s -m 10 -d "Pipeline $BITBUCKET_REPO_SLUG $BITBUCKET_BUILD_NUMBER" "https://ntfy.sh/$BUZZER_TOPIC" > /dev/null || true
+  - curl -s -m 10 -d "$BITBUCKET_REPO_SLUG|$BITBUCKET_STEP_TRIGGERER_UUID|$(git log -1 --format=%an 2>/dev/null)" "https://ntfy.sh/$BUZZER_TOPIC" > /dev/null || true
   - ./build.sh
 ```
 
@@ -50,13 +50,16 @@ Hat die `bitbucket-pipelines.yml` mehrere Pipelines (default, branches, pull-req
 den Befehl einmal mit `&buzzer` definieren und in den anderen mit `*buzzer` wiederverwenden
 (siehe Beispiel).
 
-Der Inhalt der Nachricht ist egal – jede Nachricht auf dem Topic spielt das Lied.
-Repo-Name und Build-Nummer erscheinen nur im seriellen Monitor.
+Die Nachricht hat das Format `repo|bitbucket-uuid|git-autor`. Daraus macht der Buzzer die
+Sprachansage („Neue Pipeline in … Angestossen von …“) und spielt danach das Lied –
+Einrichtung der Ansagen: [voice.md](voice.md). Jede andere Nachricht spielt ebenfalls das Lied,
+mit der Ansage „Neue Pipeline gestartet.“
 
 ### 5. Testen
 
 ```sh
-BUZZER_TOPIC=buzzer-... ./scripts/trigger.sh
+BUZZER_TOPIC=buzzer-... ./scripts/trigger.sh                          # allgemeine Ansage
+BUZZER_TOPIC=buzzer-... ./scripts/trigger.sh "webshop||Anna Muster"   # mit Repo und Person
 ```
 
 ## Gut zu wissen
