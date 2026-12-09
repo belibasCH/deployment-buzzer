@@ -10,3 +10,4 @@ sd-card/voices.lock.json
 sd-card/03/
 # Local secrets written by `elevenlabs onboard`
 /.env
+__pycache__/
