@@ -16,6 +16,13 @@ constexpr int PIN_DF_TX    = 17;  // ESP32 TX2  -> 1 kΩ -> DFPlayer RX
 constexpr int NUM_TRACKS   = 3;   // Anzahl MP3s im Ordner /mp3 (0001.mp3 ...)
 constexpr int VOLUME       = 22;  // 0..30
 
+// Pipeline-Trigger (ntfy). Zugangsdaten und Topic stehen in secrets.h.
+// Nachricht "success" -> PIPELINE_SUCCESS_TRACK, "failure" -> PIPELINE_FAILURE_TRACK,
+// eine Zahl -> genau dieses Lied, alles andere -> zufälliges Knopf-Lied.
+// 0 = zufälliges Lied aus 1..NUM_TRACKS
+constexpr int PIPELINE_SUCCESS_TRACK = 0;
+constexpr int PIPELINE_FAILURE_TRACK = 4;  // /mp3/0004.mp3, z. B. "Sad Trombone"
+
 // Verhalten
 constexpr unsigned long COOLDOWN_MS      = 3000; // Sperre gegen Dauerdrücken
 constexpr bool          SECOND_PRESS_STOPS = false; // true: erneuter Druck stoppt die Musik

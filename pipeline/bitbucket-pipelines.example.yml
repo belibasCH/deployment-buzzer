@@ -1,0 +1,26 @@
+# Beispiel: Deployment-Buzzer aus einer Bitbucket-Pipeline auslösen.
+#
+# Voraussetzung: Variable BUZZER_TOPIC (Secured) unter
+#   Repository settings > Repository variables
+# oder für alle Repos unter Workspace settings > Workspace variables.
+#
+# Der after-script-Block läuft immer, auch wenn der Step fehlschlägt,
+# und meldet success oder failure. "|| true" sorgt dafür, dass ein
+# nicht erreichbarer Buzzer nie den Build kaputt macht.
+
+definitions:
+  steps:
+    - step: &deploy
+        name: Deploy
+        deployment: production
+        script:
+          - ./deploy.sh   # euer bisheriges Deployment
+        after-script:
+          - |
+            if [ "$BITBUCKET_EXIT_CODE" -eq 0 ]; then STATUS=success; else STATUS=failure; fi
+            curl -s -m 10 -d "$STATUS" "https://ntfy.sh/$BUZZER_TOPIC" > /dev/null || true
+
+pipelines:
+  branches:
+    main:
+      - step: *deploy
