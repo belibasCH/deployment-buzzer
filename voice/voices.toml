@@ -21,7 +21,7 @@
 [elevenlabs]
 # Stimme aus der ElevenLabs Voice Library (Voice-ID), kann auch per
 # Umgebungsvariable ELEVENLABS_VOICE_ID gesetzt werden.
-voice_id = ""
+voice_id = "PrIzXjAjNWO7Dj0sG14D"
 model_id = "eleven_multilingual_v2"
 
 [texts]
@@ -33,22 +33,726 @@ outro   = "Wir wünschen viel Erfolg."
 generic = "Ein Deployment wurde gestartet."
 
 # Repositories: slug = Name wie in Bitbucket (BITBUCKET_REPO_SLUG),
-# say = so wird es ausgesprochen
-[[repos]]
-slug = "deployment-buzzer"
-say  = "Deployment Buzzer"
+# say = so wird es ausgesprochen. Übernommen aus der Tabelle
+# "Bitbucket – Personen und Repos (sobr)", Spalte Ansagen = ja.
 
 [[repos]]
-slug = "webshop"          # Beispiel – ersetzen
-say  = "Webshop"
+slug = "bonfire-aws-infrastructure"
+say  = "Bonfire AWS Infrastructure"
+
+[[repos]]
+slug = "fs-mydistrict-aws-infrastructure"
+say  = "FS Mydistrict AWS Infrastructure"
+
+[[repos]]
+slug = "fs-contract-management-migration"
+say  = "FS Contract Management Migration"
+
+[[repos]]
+slug = "cockpit-uk-email-service"
+say  = "Cockpit UK Email Service"
+
+[[repos]]
+slug = "cockpit-uk-aws-infrastructure"
+say  = "Cockpit UK AWS Infrastructure"
+
+[[repos]]
+slug = "fs-delivery-backend"
+say  = "FS Delivery Backend"
+
+[[repos]]
+slug = "cmbc-master-data-server"
+say  = "CMBC Master Data Server"
+
+[[repos]]
+slug = "customerapp-backend"
+say  = "Customerapp Backend"
+
+[[repos]]
+slug = "clamav-lambda"
+say  = "Clamav Lambda"
+
+[[repos]]
+slug = "spesen-app-v2-backend"
+say  = "Spesen App V2 Backend"
+
+[[repos]]
+slug = "spesen-app-v3-frontend"
+say  = "Spesen App V3 Frontend"
+
+[[repos]]
+slug = "orderly-backend"
+say  = "Orderly Backend"
+
+[[repos]]
+slug = "security-overview"
+say  = "Security Overview"
+
+[[repos]]
+slug = "fs-onetool-ios"
+say  = "FS Onetool iOS"
+
+[[repos]]
+slug = "bonfire-backend"
+say  = "Bonfire Backend"
+
+[[repos]]
+slug = "fs-kundenmutationstool-backend"
+say  = "FS Kundenmutationstool Backend"
+
+[[repos]]
+slug = "fs-you-backend"
+say  = "FS You Backend"
+
+[[repos]]
+slug = "cmbc-cockpit-backend-6"
+say  = "CMBC Cockpit Backend 6"
+
+[[repos]]
+slug = "cmbc-cockpit-admin"
+say  = "CMBC Cockpit Admin"
+
+[[repos]]
+slug = "cmbc-cockpit-reports"
+say  = "CMBC Cockpit Reports"
+
+[[repos]]
+slug = "cbbv-pm"
+say  = "CBBV PM"
+
+[[repos]]
+slug = "fs-onetool-backend"
+say  = "FS Onetool Backend"
+
+[[repos]]
+slug = "sobr-ssa-aws-infrastructure"
+say  = "SOBR SSA AWS Infrastructure"
+
+[[repos]]
+slug = "fs-you-aws-infrastructure"
+say  = "FS You AWS Infrastructure"
+
+[[repos]]
+slug = "ssa"
+say  = "SSA"
+
+[[repos]]
+slug = "felog-aws-infrastructure"
+say  = "Felog AWS Infrastructure"
+
+[[repos]]
+slug = "fs-kumu-aws-infrastructure"
+say  = "FS Kumu AWS Infrastructure"
+
+[[repos]]
+slug = "fs-invoicing-terraform"
+say  = "FS Invoicing Terraform"
+
+[[repos]]
+slug = "spesen-app-wiki"
+say  = "Spesen App Wiki"
+
+[[repos]]
+slug = "operations-dashboard"
+say  = "Operations Dashboard"
+
+[[repos]]
+slug = "fs-invoicing-frontend"
+say  = "FS Invoicing Frontend"
+
+[[repos]]
+slug = "fs-masterdata-server"
+say  = "FS Masterdata Server"
+
+[[repos]]
+slug = "fs-order-agent-backend"
+say  = "FS Order Agent Backend"
+
+[[repos]]
+slug = "akimongo-backend"
+say  = "Akimongo Backend"
+
+[[repos]]
+slug = "fs-order-agent-terraform"
+say  = "FS Order Agent Terraform"
+
+[[repos]]
+slug = "debrief-tool-backend"
+say  = "Debrief Tool Backend"
+
+[[repos]]
+slug = "felog-3.0"
+say  = "Felog 3.0"
+
+[[repos]]
+slug = "fs-order-agent-frontend"
+say  = "FS Order Agent Frontend"
+
+[[repos]]
+slug = "webstar-frontend"
+say  = "Webstar Frontend"
+
+[[repos]]
+slug = "webstar-backend"
+say  = "Webstar Backend"
+
+[[repos]]
+slug = "fs-chatbot-frontend"
+say  = "FS Chatbot Frontend"
+
+[[repos]]
+slug = "fsapi-apis"
+say  = "FS API APIs"
+
+[[repos]]
+slug = "spesen-app-flutter"
+say  = "Spesen App Flutter"
+
+[[repos]]
+slug = "tft-frontend"
+say  = "TFT Frontend"
+
+[[repos]]
+slug = "fs-chatbot-backend-bedrock"
+say  = "FS Chatbot Backend Bedrock"
+
+[[repos]]
+slug = "fs-beverix-frontend"
+say  = "FS Beverix Frontend"
+
+[[repos]]
+slug = "fs-pulse-backend"
+say  = "FS Pulse Backend"
+
+[[repos]]
+slug = "fs-chatbot-infra"
+say  = "FS Chatbot Infra"
+
+[[repos]]
+slug = "fs-pulse-frontend"
+say  = "FS Pulse Frontend"
+
+[[repos]]
+slug = "fs-pulse-aws-infrastructure"
+say  = "FS Pulse AWS Infrastructure"
+
+[[repos]]
+slug = "xmas"
+say  = "Xmas"
+
+[[repos]]
+slug = "sobr-ssa-website"
+say  = "SOBR SSA Website"
+
+[[repos]]
+slug = "ssa-crm"
+say  = "SSA CRM"
+
+[[repos]]
+slug = "fs-contract-management-frontend"
+say  = "FS Contract Management Frontend"
+
+[[repos]]
+slug = "fs-contract-management-backend"
+say  = "FS Contract Management Backend"
+
+[[repos]]
+slug = "fs-data-universe-copy-from-sftp-for-processing-lambda"
+say  = "FS Data Universe Copy From SFTP For Processing Lambda"
+
+[[repos]]
+slug = "fs-data-universe-dispatch-idoc-lambda"
+say  = "FS Data Universe Dispatch IDoc Lambda"
+
+[[repos]]
+slug = "fs-invoicing"
+say  = "FS Invoicing"
+
+[[repos]]
+slug = "fs-delivery-frontend"
+say  = "FS Delivery Frontend"
+
+[[repos]]
+slug = "cockpit-web"
+say  = "Cockpit Web"
+
+[[repos]]
+slug = "wine-menu-editor"
+say  = "Wine Menu Editor"
+
+[[repos]]
+slug = "fs-data-universe"
+say  = "FS Data Universe"
+
+[[repos]]
+slug = "fs-delivery-aws-infrastructure"
+say  = "FS Delivery AWS Infrastructure"
+
+[[repos]]
+slug = "lockedin"
+say  = "Lockedin"
+
+[[repos]]
+slug = "matchfinder"
+say  = "Matchfinder"
+
+[[repos]]
+slug = "fs-darlehenstool"
+say  = "FS Darlehenstool"
+
+[[repos]]
+slug = "pim-backend"
+say  = "PIM Backend"
+
+[[repos]]
+slug = "fs-shop-lager-frontend"
+say  = "FS Shop Lager Frontend"
+
+[[repos]]
+slug = "spesen-app-cf-firebase-storage-proxy"
+say  = "Spesen App CF Firebase Storage Proxy"
+
+[[repos]]
+slug = "fs-you-admin"
+say  = "FS You Admin"
+
+[[repos]]
+slug = "fs-chatbot-sdk"
+say  = "FS Chatbot SDK"
+
+[[repos]]
+slug = "fs-shop-lager-backend"
+say  = "FS Shop Lager Backend"
+
+[[repos]]
+slug = "extension-utils"
+say  = "Extension Utils"
+
+[[repos]]
+slug = "cms-prototype"
+say  = "Cms Prototype"
+
+[[repos]]
+slug = "cbbv-api-infra"
+say  = "CBBV API Infra"
+
+[[repos]]
+slug = "public-tender-tools"
+say  = "Public Tender Tools"
+
+[[repos]]
+slug = "sales-folder-backend"
+say  = "Sales Folder Backend"
+
+[[repos]]
+slug = "tap-management-backend"
+say  = "Tap Management Backend"
+
+[[repos]]
+slug = "tap-management-frontend"
+say  = "Tap Management Frontend"
+
+[[repos]]
+slug = "cmbc-cockpit-web"
+say  = "CMBC Cockpit Web"
+
+[[repos]]
+slug = "fs-api-platform"
+say  = "FS API Platform"
+
+[[repos]]
+slug = "wein-app-frontend"
+say  = "Wein App Frontend"
+
+[[repos]]
+slug = "share-a-beer-backend"
+say  = "Share A Beer Backend"
+
+[[repos]]
+slug = "share-a-beer-wp-plugin"
+say  = "Share A Beer Wp Plugin"
+
+[[repos]]
+slug = "puk-shop-backend"
+say  = "PUK Shop Backend"
+
+[[repos]]
+slug = "fs-crm"
+say  = "FS CRM"
+
+[[repos]]
+slug = "fs-beverix-backend"
+say  = "FS Beverix Backend"
+
+[[repos]]
+slug = "sobr-billable-explorer"
+say  = "SOBR Billable Explorer"
+
+[[repos]]
+slug = "fs-invoicing-aws-infrastructure"
+say  = "FS Invoicing AWS Infrastructure"
+
+[[repos]]
+slug = "fs-data-universe-statemachine-save-invoice"
+say  = "FS Data Universe Statemachine Save Invoice"
+
+[[repos]]
+slug = "debrief-tool-frontend"
+say  = "Debrief Tool Frontend"
+
+[[repos]]
+slug = "puk-shop-frontend"
+say  = "PUK Shop Frontend"
+
+[[repos]]
+slug = "cbbv-auth-infra"
+say  = "CBBV Auth Infra"
+
+[[repos]]
+slug = "cbbv-driver-app"
+say  = "CBBV Driver App"
+
+[[repos]]
+slug = "spesen-app-bill-analyzer"
+say  = "Spesen App Bill Analyzer"
+
+[[repos]]
+slug = "mydistrict-reporting-extractor"
+say  = "Mydistrict Reporting Extractor"
+
+[[repos]]
+slug = "mduk-aws-infrastructure"
+say  = "MDUK AWS Infrastructure"
+
+[[repos]]
+slug = "fs-mydistrict-ios"
+say  = "FS Mydistrict iOS"
+
+[[repos]]
+slug = "cmbc-cockpit-app-v2"
+say  = "CMBC Cockpit App V2"
+
+[[repos]]
+slug = "mduk-backend"
+say  = "MDUK Backend"
+
+[[repos]]
+slug = "rampentool-frontend"
+say  = "Rampentool Frontend"
+
+[[repos]]
+slug = "rampentool-backend"
+say  = "Rampentool Backend"
+
+[[repos]]
+slug = "felog-returns-backend"
+say  = "Felog Returns Backend"
+
+[[repos]]
+slug = "fs-business-cards-frontend"
+say  = "FS Business Cards Frontend"
+
+[[repos]]
+slug = "felog-returns-aws-infrastructure"
+say  = "Felog Returns AWS Infrastructure"
+
+[[repos]]
+slug = "fs-business-cards-backend"
+say  = "FS Business Cards Backend"
+
+[[repos]]
+slug = "felog-returns-frontend"
+say  = "Felog Returns Frontend"
+
+[[repos]]
+slug = "fs-business-cards-terraform"
+say  = "FS Business Cards Terraform"
+
+[[repos]]
+slug = "wein-app-backend"
+say  = "Wein App Backend"
+
+[[repos]]
+slug = "share-a-beer-terraform"
+say  = "Share A Beer Terraform"
+
+[[repos]]
+slug = "spesen-app-v2-frontend"
+say  = "Spesen App V2 Frontend"
+
+[[repos]]
+slug = "fs-shop-lager-aws-infrastructure"
+say  = "FS Shop Lager AWS Infrastructure"
+
+[[repos]]
+slug = "wine-scanner-frontend"
+say  = "Wine Scanner Frontend"
+
+[[repos]]
+slug = "puk-shop-gs1-backend"
+say  = "PUK Shop GS1 Backend"
+
+[[repos]]
+slug = "fs-data-universe-statemachine-koelliker-release"
+say  = "FS Data Universe Statemachine Koelliker Release"
+
+[[repos]]
+slug = "fs-data-universe-statemachine-prepare-all-invoices"
+say  = "FS Data Universe Statemachine Prepare All Invoices"
+
+[[repos]]
+slug = "fs-data-universe-statemachine-email-release"
+say  = "FS Data Universe Statemachine Email Release"
+
+[[repos]]
+slug = "fs-data-universe-statemachine-dunning-letter-release"
+say  = "FS Data Universe Statemachine Dunning Letter Release"
+
+[[repos]]
+slug = "puk-order-analyzer"
+say  = "PUK Order Analyzer"
+
+[[repos]]
+slug = "cmbc-asn-service"
+say  = "CMBC Asn Service"
+
+[[repos]]
+slug = "fs-wein-app-aws-infrastructure"
+say  = "FS Wein App AWS Infrastructure"
+
+[[repos]]
+slug = "fs-masterdata-aws-infrastructure"
+say  = "FS Masterdata AWS Infrastructure"
+
+[[repos]]
+slug = "sobr-uptime-kuma"
+say  = "SOBR Uptime Kuma"
+
+[[repos]]
+slug = "fs-contract-management-aws-infrastructure"
+say  = "FS Contract Management AWS Infrastructure"
+
+[[repos]]
+slug = "fs-data-universe-statemachine-postfinance-release"
+say  = "FS Data Universe Statemachine Postfinance Release"
+
+[[repos]]
+slug = "cbbv-driver-app-infra"
+say  = "CBBV Driver App Infra"
+
+[[repos]]
+slug = "fs-data-universe-send-kost-file"
+say  = "FS Data Universe Send Kost File"
+
+[[repos]]
+slug = "fs-data-universe-statemachine-prepare-print-pdfs"
+say  = "FS Data Universe Statemachine Prepare Print Pdfs"
+
+[[repos]]
+slug = "drakos-janiconnector-platform"
+say  = "Drakos Janiconnector Platform"
+
+[[repos]]
+slug = "ssa-flutter"
+say  = "SSA Flutter"
+
+[[repos]]
+slug = "friendspack-react"
+say  = "Friendspack React"
+
+[[repos]]
+slug = "wine-menu-backend"
+say  = "Wine Menu Backend"
+
+[[repos]]
+slug = "bedrock-chat"
+say  = "Bedrock Chat"
+
+[[repos]]
+slug = "orderly_terminal"
+say  = "Orderly Terminal"
+
+[[repos]]
+slug = "wine-scanner-backend"
+say  = "Wine Scanner Backend"
+
+[[repos]]
+slug = "claim-agent-backend"
+say  = "Claim Agent Backend"
+
+[[repos]]
+slug = "wifoe-ansiedlungsdatenbank-frontend"
+say  = "Wifoe Ansiedlungsdatenbank Frontend"
+
+[[repos]]
+slug = "spesen-app-reconciliation-backend"
+say  = "Spesen App Reconciliation Backend"
+
+[[repos]]
+slug = "spesen-app-teams-bot"
+say  = "Spesen App Teams Bot"
+
+[[repos]]
+slug = "docusign-poc"
+say  = "Docusign POC"
+
+[[repos]]
+slug = "justdrink"
+say  = "Justdrink"
+
+[[repos]]
+slug = "ruag-alpstar-frontend"
+say  = "Ruag Alpstar Frontend"
+
+[[repos]]
+slug = "drakos-api-gateway"
+say  = "Drakos API Gateway"
+
+[[repos]]
+slug = "nox.ch"
+say  = "Nox CH"
+
+[[repos]]
+slug = "diva-casanova.ch"
+say  = "Diva Casanova CH"
+
+[[repos]]
+slug = "vivo-prosecco.ch"
+say  = "Vivo Prosecco CH"
+
+[[repos]]
+slug = "jira-tools"
+say  = "Jira Tools"
+
+[[repos]]
+slug = "prompt-engineer"
+say  = "Prompt Engineer"
+
+[[repos]]
+slug = "spesen-app-reconciliation-frontend"
+say  = "Spesen App Reconciliation Frontend"
+
+[[repos]]
+slug = "uk-mydistrict-ios"
+say  = "UK Mydistrict iOS"
+
+[[repos]]
+slug = "document_scanner_fork"
+say  = "Document Scanner Fork"
+
+[[repos]]
+slug = "labelstudio"
+say  = "Labelstudio"
+
+[[repos]]
+slug = "fs_konsumenten_datenbank"
+say  = "FS Konsumenten Datenbank"
+
+[[repos]]
+slug = "webstar-aws-infrastructure"
+say  = "Webstar AWS Infrastructure"
+
+[[repos]]
+slug = "keycloak-example"
+say  = "Keycloak Example"
+
+[[repos]]
+slug = "fs-pim-aws-infrastructure"
+say  = "FS PIM AWS Infrastructure"
+
+[[repos]]
+slug = "fs-beverix-aws-infrastructure"
+say  = "FS Beverix AWS Infrastructure"
+
+[[repos]]
+slug = "revenue-mapper-backend"
+say  = "Revenue Mapper Backend"
+
+[[repos]]
+slug = "fs-gastracker-aws-infrastructure"
+say  = "FS Gastracker AWS Infrastructure"
+
+[[repos]]
+slug = "puk-infrastructure"
+say  = "PUK Infrastructure"
+
+[[repos]]
+slug = "flutter_utils"
+say  = "Flutter Utils"
+
+[[repos]]
+slug = "fs-delivery-cloud-functions"
+say  = "FS Delivery Cloud Functions"
 
 # Personen: say = so wird der Name angesagt (Vorname Nachname),
-# match = woran die Person erkannt wird: Bitbucket-UUID (mit {}) und/oder
-# Git-Autorname. Unbekannte Werte zeigt der ESP32 im seriellen Monitor an.
-[[people]]
-say   = "Anna Muster"     # Beispiel – ersetzen
-match = ["{00000000-0000-0000-0000-000000000001}"]
+# match = Bitbucket-UUID und ggf. Bitbucket-Anzeigename. Der Name in "say"
+# wird automatisch auch als Git-Autor erkannt. Unbekannte Werte zeigt der
+# ESP32 im seriellen Monitor an.
 
 [[people]]
-say   = "Marco Beispiel"  # Beispiel – ersetzen
-match = ["mbeispiel"]
+say   = "Albin Aliu"
+match = ["{d87aceb5-a5df-4d31-af06-1ec0573e5460}"]
+
+[[people]]
+say   = "Andri Wild"
+match = ["{6dccaf89-3545-4e20-b3e1-2df05033dfba}"]
+
+[[people]]
+say   = "Ani Harutyunyan"
+match = ["{d52bb55e-9f74-408b-b146-97a34b71194a}"]
+
+[[people]]
+say   = "Dmitry Belov"
+match = ["{f7af1db0-c2fe-4e3a-92bf-ccf7916f02f8}"]
+
+[[people]]
+say   = "Domenic Benz"
+match = ["{69c4e668-0a48-4aba-be92-9ec0de533b6c}"]
+
+[[people]]
+say   = "Elias Haas"
+match = ["{114e6b19-3538-4f1b-850b-4a25dc27c901}"]
+
+[[people]]
+say   = "Gohar Movsisyan"
+match = ["{49b4f724-3969-4db2-96a4-90efd25bf94b}"]
+
+[[people]]
+say   = "Gugo Hovhannisyan"
+match = ["{cf9cb3c3-7d2e-41d7-b3d7-0d148b99936d}"]
+
+[[people]]
+say   = "Lyudvig Asoyan"
+match = ["{351e749c-baf9-4343-978c-8721fef3f6e1}"]
+
+[[people]]
+say   = "Marc Liechti"
+match = ["{5b500847-0ff2-4a51-9932-4279d2e13179}", "marc.liechti"]
+
+[[people]]
+say   = "Marvin Domogalski"
+match = ["{b6936df3-ec47-492f-95ae-8de4429e3bb3}", "MarvinDomogalski"]
+
+[[people]]
+say   = "Mike Suter"
+match = ["{12f04b41-2328-4f1b-9c2a-dd05dd427697}"]
+
+[[people]]
+say   = "Pascal Brunner"
+match = ["{ebdc6af8-e9ab-4043-8c96-c8e58782cd68}"]
+
+[[people]]
+say   = "Pascal Kaufmann"
+match = ["{c5eca0bb-6d61-4f91-9742-27cd8718fe97}"]
+
+[[people]]
+say   = "Peer Dräger"
+match = ["{6df521ca-4947-4610-a537-6f0dfd3d2223}"]
+
+[[people]]
+say   = "Silas Knobel"
+match = ["{25422087-0e40-4e07-947a-c2cbcb590705}"]
+
+[[people]]
+say   = "Sven Renner"
+match = ["{2b2a3eea-af05-4eb2-bab2-d21b53b88689}"]
