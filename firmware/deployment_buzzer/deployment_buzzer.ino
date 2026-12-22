@@ -67,6 +67,21 @@ int queueLength = 0;
 int queuePos = 0;
 bool clipActive = false;
 unsigned long clipStarted = 0;
+Clip currentClip = {0, 0};
+bool clipRetried = false;
+
+// spielt currentClip ab
+void startCurrentClip() {
+  const Clip& clip = currentClip;
+  Serial.printf("Spiele Ordner %d, Datei %d\n", clip.folder, clip.track);
+  if (clip.folder == 0) {
+    player.playMp3Folder(clip.track);            // /mp3/0001.mp3
+  } else {
+    player.playFolder(clip.folder, clip.track);  // /01/002.mp3
+  }
+  clipActive = true;
+  clipStarted = millis();
+}
 
 void clearQueue() {
   queueLength = 0;
@@ -90,14 +105,25 @@ void updateQueue() {
   }
   if (queuePos >= queueLength) return;
 
-  Clip clip = queue[queuePos++];
-  if (clip.folder == 0) {
-    player.playMp3Folder(clip.track);            // /mp3/0001.mp3
-  } else {
-    player.playFolder(clip.folder, clip.track);  // /01/002.mp3
+  currentClip = queue[queuePos++];
+  clipRetried = false;
+  startCurrentClip();
+}
+
+// Meldungen des DFPlayers auswerten. Der Klon (HW-247A) lehnt nach dem
+// Einschalten den ersten Abspielbefehl manchmal mit einem Fehler ab.
+// Dann den Clip einmal wiederholen.
+void handlePlayerMessages() {
+  if (!player.available()) return;
+  uint8_t type = player.readType();
+  int value = player.read();
+  if (type == TimeOut) return;
+  Serial.printf("DFPlayer meldet: Typ %d, Wert %d\n", type, value);
+  if (type == DFPlayerError && clipActive && !clipRetried) {
+    clipRetried = true;
+    Serial.println("Fehler beim Abspielen – Clip wird wiederholt");
+    startCurrentClip();
   }
-  clipActive = true;
-  clipStarted = millis();
 }
 
 // "Ein Deployment wurde gestartet. Wir wünschen viel Erfolg."
@@ -215,7 +241,7 @@ void updateLed() {
   } else if (isPlaying() || queueBusy()) {
     digitalWrite(PIN_LED, (millis() / LED_BLINK_MS) % 2);
   } else {
-    digitalWrite(PIN_LED, HIGH);  // bereit
+    digitalWrite(PIN_LED, LOW);  // bereit: LED aus
   }
 }
 
@@ -228,8 +254,31 @@ void setup() {
   dfSerial.begin(9600, SERIAL_8N1, PIN_DF_RX, PIN_DF_TX);
   delay(1000);  // DFPlayer braucht kurz zum Starten
 
-  playerReady = player.begin(dfSerial);
+  // Nach dem Einstecken liest der DFPlayer zuerst die SD-Karte ein und
+  // antwortet erst nach ein paar Sekunden. Darum mehrmals versuchen.
+  for (int attempt = 1; attempt <= 5 && !playerReady; attempt++) {
+    playerReady = player.begin(dfSerial);
+    if (!playerReady) {
+      Serial.printf("DFPlayer antwortet noch nicht (Versuch %d/5)\n", attempt);
+      delay(1000);
+    }
+  }
   if (playerReady) {
+    // Warten, bis der DFPlayer die SD-Karte fertig eingelesen hat
+    // („Karte online“). Vorher gehen Befehle verloren. LED blinkt schnell.
+    unsigned long waitStart = millis();
+    bool cardOnline = false;
+    while (!cardOnline && millis() - waitStart < 5000) {
+      if (player.available()) {
+        uint8_t type = player.readType();
+        player.read();
+        cardOnline = type == DFPlayerCardOnline || type == DFPlayerCardInserted;
+      }
+      digitalWrite(PIN_LED, (millis() / 80) % 2);
+      delay(10);
+    }
+    Serial.printf("SD-Karte %s nach %lu ms\n", cardOnline ? "bereit" : "ohne Meldung",
+                  millis() - waitStart);
     player.volume(VOLUME);
     Serial.println("Deployment-Buzzer bereit");
   } else {
@@ -246,5 +295,6 @@ void loop() {
 #endif
   updateQueue();
   updateLed();
+  handlePlayerMessages();
   delay(10);
 }
