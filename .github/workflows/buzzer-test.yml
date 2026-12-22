@@ -1,0 +1,39 @@
+# Deployment-Buzzer von Hand auslösen, zum Testen.
+# GitHub > Actions > "Buzzer testen" > "Run workflow".
+#
+# Voraussetzung: Repository-Secret BUZZER_TOPIC (dasselbe Topic wie in
+# firmware/deployment_buzzer/secrets.h). Gesendet wird wie aus Bitbucket
+# "repo|uuid|git-autor". Leere Felder ergeben die allgemeine Ansage.
+
+name: Buzzer testen
+
+on:
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: "Repo-Slug (leer = allgemeine Ansage)"
+        required: false
+        default: ""
+      person:
+        description: "Vorname Nachname (leer = allgemeine Ansage)"
+        required: false
+        default: ""
+
+permissions: {}
+
+jobs:
+  buzz:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Nachricht an ntfy senden
+        env:
+          BUZZER_TOPIC: ${{ secrets.BUZZER_TOPIC }}
+          REPO: ${{ inputs.repo }}
+          PERSON: ${{ inputs.person }}
+        run: |
+          if [ -z "$BUZZER_TOPIC" ]; then
+            echo "::error::Secret BUZZER_TOPIC fehlt (Settings > Secrets and variables > Actions)"
+            exit 1
+          fi
+          curl -sS -m 10 --fail -d "$REPO||$PERSON" "https://ntfy.sh/$BUZZER_TOPIC" > /dev/null
+          echo "Gesendet: $REPO||$PERSON"
